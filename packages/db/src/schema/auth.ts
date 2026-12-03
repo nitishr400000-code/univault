@@ -1,21 +1,31 @@
+// oxlint-disable no-inline-comments
 import { defineRelationsPart } from "drizzle-orm";
-import { pgTable, text, timestamp, boolean, index } from "drizzle-orm/pg-core";
+import {
+  boolean,
+  index,
+  integer,
+  pgTable,
+  text,
+  timestamp,
+} from "drizzle-orm/pg-core";
 
 export const user = pgTable("user", {
+  banExpires: timestamp("ban_expires"),
+  banReason: text("ban_reason"),
+  banned: boolean("banned").default(false),
   createdAt: timestamp("created_at").defaultNow().notNull(),
+  department: text("department"),
   email: text("email").notNull().unique(),
   emailVerified: boolean("email_verified").default(false).notNull(),
   id: text("id").primaryKey(),
   image: text("image"),
   name: text("name").notNull(),
+  role: text("role"),
   updatedAt: timestamp("updated_at")
     .defaultNow()
-    .$onUpdate(
-      () =>
-        /* @__PURE__ */
-        new Date()
-    )
+    .$onUpdate(() => /* @__PURE__ */ new Date())
     .notNull(),
+  yearOfStudy: integer("year_of_study"),
 });
 
 export const session = pgTable(
@@ -24,14 +34,11 @@ export const session = pgTable(
     createdAt: timestamp("created_at").defaultNow().notNull(),
     expiresAt: timestamp("expires_at").notNull(),
     id: text("id").primaryKey(),
+    impersonatedBy: text("impersonated_by"),
     ipAddress: text("ip_address"),
     token: text("token").notNull().unique(),
     updatedAt: timestamp("updated_at")
-      .$onUpdate(
-        () =>
-          /* @__PURE__ */
-          new Date()
-      )
+      .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
     userAgent: text("user_agent"),
     userId: text("user_id")
@@ -56,11 +63,7 @@ export const account = pgTable(
     refreshTokenExpiresAt: timestamp("refresh_token_expires_at"),
     scope: text("scope"),
     updatedAt: timestamp("updated_at")
-      .$onUpdate(
-        () =>
-          /* @__PURE__ */
-          new Date()
-      )
+      .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
     userId: text("user_id")
       .notNull()
@@ -78,11 +81,7 @@ export const verification = pgTable(
     identifier: text("identifier").notNull(),
     updatedAt: timestamp("updated_at")
       .defaultNow()
-      .$onUpdate(
-        () =>
-          /* @__PURE__ */
-          new Date()
-      )
+      .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
     value: text("value").notNull(),
   },
