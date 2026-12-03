@@ -1,4 +1,4 @@
-import { Button } from "@univault/ui/components/button";
+import { buttonVariants } from "@univault/ui/components/button";
 import Link from "next/link";
 
 import ProfileNameForm from "@/components/profile-name-form";
@@ -12,35 +12,53 @@ const DashboardPage = async () => {
       <h1>Dashboard</h1>
       <div className="flex items-center justify-between gap-4">
         <p>Welcome {session.user.name}</p>
-        <Button render={<Link href="/items" />} variant="outline">
+        <Link className={buttonVariants({ variant: "outline" })} href="/items">
           Search found items
-        </Button>
+        </Link>
         {session.user.role === "system_admin" && (
-          <Button render={<Link href="/admin/users" />} variant="outline">
+          <Link
+            className={buttonVariants({ variant: "outline" })}
+            href="/admin/users"
+          >
             Manage users
-          </Button>
+          </Link>
         )}
         {(session.user.role === "student" || session.user.role === "staff") && (
           <>
-            <Button render={<Link href="/items/new" />} variant="outline">
+            <Link
+              className={buttonVariants({ variant: "outline" })}
+              href="/items/new"
+            >
               Post found item
-            </Button>
-            <Button render={<Link href="/my-claims" />} variant="outline">
+            </Link>
+            <Link
+              className={buttonVariants({ variant: "outline" })}
+              href="/my-claims"
+            >
               My claims
-            </Button>
-            <Button render={<Link href="/my-posts" />} variant="outline">
+            </Link>
+            <Link
+              className={buttonVariants({ variant: "outline" })}
+              href="/my-posts"
+            >
               My posts
-            </Button>
+            </Link>
           </>
         )}
         {session.user.emailVerified && session.user.role === "staff" && (
           <>
-            <Button render={<Link href="/staff/review" />} variant="outline">
+            <Link
+              className={buttonVariants({ variant: "outline" })}
+              href="/staff/review"
+            >
               Review claims
-            </Button>
-            <Button render={<Link href="/staff/claimed" />} variant="outline">
+            </Link>
+            <Link
+              className={buttonVariants({ variant: "outline" })}
+              href="/staff/claimed"
+            >
               Claimed items
-            </Button>
+            </Link>
           </>
         )}
       </div>

@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@univault/ui/components/badge";
-import { Button } from "@univault/ui/components/button";
+import { buttonVariants } from "@univault/ui/components/button";
 import {
   Card,
   CardContent,
@@ -69,9 +69,9 @@ const MyClaimsList = () => {
             Search found items and add a proof note to submit a claim.
           </EmptyDescription>
         </EmptyHeader>
-        <Button render={<Link href="/items" />} variant="outline">
+        <Link className={buttonVariants({ variant: "outline" })} href="/items">
           Search found items
-        </Button>
+        </Link>
       </Empty>
     );
   }
@@ -94,13 +94,15 @@ const MyClaimsList = () => {
             </CardHeader>
             <CardContent className="grid gap-4">
               <p className="text-sm whitespace-pre-wrap">{claim.proofNote}</p>
-              <Button
-                className="w-fit"
-                render={<Link href={`/items/${claim.itemId}`} />}
-                variant="outline"
+              <Link
+                className={buttonVariants({
+                  className: "w-fit",
+                  variant: "outline",
+                })}
+                href={`/items/${claim.itemId}`}
               >
                 View item
-              </Button>
+              </Link>
             </CardContent>
           </Card>
         </li>

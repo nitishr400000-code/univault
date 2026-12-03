@@ -55,14 +55,16 @@ export const appRouter = router({
           },
           limit: 100,
           orderBy: { name: "asc" },
-          where: pattern
+          ...(pattern
             ? {
-                OR: [
-                  { name: { ilike: pattern } },
-                  { email: { ilike: pattern } },
-                ],
+                where: {
+                  OR: [
+                    { name: { ilike: pattern } },
+                    { email: { ilike: pattern } },
+                  ],
+                },
               }
-            : undefined,
+            : {}),
         });
       }),
     reactivateUser: systemAdminProcedure

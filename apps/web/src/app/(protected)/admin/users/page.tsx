@@ -1,4 +1,4 @@
-import { Button } from "@univault/ui/components/button";
+import { buttonVariants } from "@univault/ui/components/button";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -21,9 +21,12 @@ const AdminUsersPage = async () => {
             account.
           </p>
         </div>
-        <Button render={<Link href="/dashboard" />} variant="outline">
+        <Link
+          className={buttonVariants({ variant: "outline" })}
+          href="/dashboard"
+        >
           Back to dashboard
-        </Button>
+        </Link>
       </div>
       <AdminUserManagement />
     </main>

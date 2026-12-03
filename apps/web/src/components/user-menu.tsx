@@ -1,4 +1,4 @@
-import { Button } from "@univault/ui/components/button";
+import { Button, buttonVariants } from "@univault/ui/components/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,8 +24,8 @@ const UserMenu = () => {
 
   if (!session) {
     return (
-      <Link href="/login">
-        <Button variant="outline">Sign In</Button>
+      <Link className={buttonVariants({ variant: "outline" })} href="/login">
+        Sign In
       </Link>
     );
   }

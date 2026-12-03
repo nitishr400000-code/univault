@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@univault/ui/components/badge";
-import { Button } from "@univault/ui/components/button";
+import { buttonVariants } from "@univault/ui/components/button";
 import {
   Card,
   CardContent,
@@ -55,9 +55,12 @@ const MyPostsList = () => {
             Your found item posts and their current status will appear here.
           </EmptyDescription>
         </EmptyHeader>
-        <Button render={<Link href="/items/new" />} variant="outline">
+        <Link
+          className={buttonVariants({ variant: "outline" })}
+          href="/items/new"
+        >
           Post a found item
-        </Button>
+        </Link>
       </Empty>
     );
   }
@@ -77,12 +80,12 @@ const MyPostsList = () => {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button
-                render={<Link href={`/items/${post.id}`} />}
-                variant="outline"
+              <Link
+                className={buttonVariants({ variant: "outline" })}
+                href={`/items/${post.id}`}
               >
                 View item
-              </Button>
+              </Link>
             </CardContent>
           </Card>
         </li>

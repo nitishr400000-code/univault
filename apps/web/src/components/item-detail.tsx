@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@univault/ui/components/badge";
-import { Button } from "@univault/ui/components/button";
+import { buttonVariants } from "@univault/ui/components/button";
 import {
   Card,
   CardContent,
@@ -88,9 +88,12 @@ const ItemDetail = ({ canClaim, id }: { canClaim: boolean; id: string }) => {
           <CardDescription>{detail.error.message}</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button render={<Link href="/items" />} variant="outline">
+          <Link
+            className={buttonVariants({ variant: "outline" })}
+            href="/items"
+          >
             Back to search
-          </Button>
+          </Link>
         </CardContent>
       </Card>
     );
@@ -100,13 +103,12 @@ const ItemDetail = ({ canClaim, id }: { canClaim: boolean; id: string }) => {
 
   return (
     <article className="grid gap-4">
-      <Button
-        className="w-fit"
-        render={<Link href="/items" />}
-        variant="outline"
+      <Link
+        className={buttonVariants({ className: "w-fit", variant: "outline" })}
+        href="/items"
       >
         Back to search
-      </Button>
+      </Link>
       <Card>
         <CardHeader>
           <div className="flex flex-wrap gap-2">
